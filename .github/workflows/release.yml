@@ -32,7 +32,7 @@ jobs:
           RELEASE_VERSION: ${{ github.event.release.tag_name }}
         run: |
           VERSION="${RELEASE_VERSION#v}"
-          changelogmanager release \
+          kaclm release \
             --override-version "$VERSION" \
             --bump-versions \
             --yes
@@ -59,7 +59,7 @@ jobs:
             echo "::warning::No files changed after release --bump-versions; is the version already bumped?"
             exit 1
           fi
-          git commit -m "chore: release ${RELEASE_VERSION}"
+          git commit -m "chore: release ${RELEASE_VERSION} [skip ci]"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
           REMOTE_SHA="$(git ls-remote --heads origin "${BRANCH}" | awk '{print $1}')"
           if [ -n "${REMOTE_SHA}" ]; then
@@ -79,11 +79,11 @@ jobs:
           REPO: ${{ github.repository }}
           BUMP_BRANCH: ${{ steps.push.outputs.branch }}
         run: |
-          changelogmanager github-pr \
+          kaclm github-pr \
             --repository "${REPO}" \
             --head "${BUMP_BRANCH}" \
             --base "${BASE_BRANCH}" \
-            --title "chore: release ${RELEASE_VERSION}" \
+            --title "chore: release ${RELEASE_VERSION} [skip ci]" \
             --body "$(cat <<EOF
           Automated release PR for **${RELEASE_VERSION}**.
           Changes:
