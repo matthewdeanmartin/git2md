@@ -8,5 +8,3 @@ class BaseExporter(ABC):
         self, relative_path: Path, content: str, language: str | None = None
     ) -> str:
         """Format file content for export."""
-        pass
-

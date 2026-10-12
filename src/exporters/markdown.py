@@ -1,5 +1,6 @@
-from .base import BaseExporter
 from pathlib import Path
+
+from .base import BaseExporter
 
 
 class MarkdownExporter(BaseExporter):
@@ -13,4 +14,3 @@ class MarkdownExporter(BaseExporter):
 
 
 exporter = MarkdownExporter()
-

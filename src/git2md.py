@@ -7,16 +7,17 @@ import pkgutil
 import sys
 from pathlib import Path
 from types import ModuleType
+
 from pathspec import PathSpec
 
 from converters.base import BaseConverter
 from exporters.base import BaseExporter
-from utils.ignore import (
-    should_ignore,
-    load_ignore,
-)
-from utils.tree import build_tree, TreeNode
 from utils.clipboard import copy_content
+from utils.ignore import (
+    load_ignore,
+    should_ignore,
+)
+from utils.tree import TreeNode, build_tree
 
 logger = logging.getLogger(__name__)
 

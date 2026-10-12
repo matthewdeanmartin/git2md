@@ -19,3 +19,6 @@ schema_version = "current"
 [[tool.changelogmanager.components]]
 name = "default"
 changelog = "CHANGELOG.md"
+
+[tool.ruff.lint]
+ignore = ["RUF100", "BLE001", "RUF012"]  # unused noqa differs across Python versions

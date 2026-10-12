@@ -12,9 +12,7 @@ class BaseConverter(ABC):
     @abstractmethod
     def convert(self, file_path: Path) -> str:
         """Convert file content to a string."""
-        pass
 
     def get_language(self, file_path: Path) -> str | None:
         """Return language for syntax highlighting based on file extension."""
         return self.language_map.get(file_path.suffix.lower())
-

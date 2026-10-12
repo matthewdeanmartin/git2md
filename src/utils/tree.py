@@ -1,5 +1,7 @@
 from pathlib import Path
+
 from pathspec import PathSpec
+
 from utils.ignore import should_ignore
 
 
@@ -9,7 +11,7 @@ class TreeNode:
     def __init__(self, name: str, is_dir: bool):
         self.name: str = name
         self.is_dir: bool = is_dir
-        self.children: dict[str, "TreeNode"] = {}  # Теперь всегда словарь
+        self.children: dict[str, TreeNode] = {}  # Теперь всегда словарь
 
     def __repr__(self) -> str:
         return f"TreeNode(name={self.name}, is_dir={self.is_dir}, children={list(self.children.keys())})"

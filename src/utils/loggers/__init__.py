@@ -1,7 +1,8 @@
 import logging
+
 from .multiline import MultilineLogger
 
-__all__ = ["setup_logger", "MultilineLogger"]
+__all__ = ["MultilineLogger", "setup_logger"]
 
 
 def setup_logger(level: int = logging.INFO) -> None:

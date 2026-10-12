@@ -1,8 +1,8 @@
-import os
 import fnmatch
+import os
 from pathlib import Path
-from pathspec import PathSpec
 
+from pathspec import PathSpec
 
 GLOBAL_IGNORE_FILE = Path(__file__).parent.parent / ".globalignore"
 _cached_global_patterns: set[str] | None = None  # Кеш паттернов

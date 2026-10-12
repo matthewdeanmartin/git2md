@@ -1,5 +1,5 @@
+from collections.abc import Iterable
 from logging import INFO, Logger, getLogger
-from typing import Iterable, Optional
 
 
 class MultilineLogger:
@@ -15,7 +15,7 @@ class MultilineLogger:
 
     __slots__ = ("level", "logger")
 
-    def __init__(self, level: int = INFO, logger: Optional[Logger] = None) -> None:
+    def __init__(self, level: int = INFO, logger: Logger | None = None) -> None:
         """
         Инициализация многострочного логгера.
 
